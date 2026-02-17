@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Shorts Blocker",
+  "version": "1.0.0",
+  "description": "Bloquea/oculta Shorts en la página principal de YouTube.",
+  "permissions": ["storage"],
+  "host_permissions": ["*://www.youtube.com/*"],
+  "icons": {
+    "16": "/src/icons/icon16.png",
+    "48": "/src/icons/icon48.png",
+    "128": "/src/icons/icon128.png"
+  },
+  "action": {
+    "default_title": "YT Shorts Blocker",
+    "default_popup": "/src/popup/popup.html",
+    "default_icon": {
+        "16": "/src/icons/icon16.png",
+        "48": "/src/icons/icon48.png",
+        "128": "/src/icons/icon128.png"
+    }
+    },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["/src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
